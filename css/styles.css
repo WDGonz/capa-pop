@@ -242,3 +242,14 @@ footer .btn{min-height:48px}
  .marq{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Botón de música */
+.snd svg.on{transform:translateY(40px);opacity:0}
+.snd.on svg.off{transform:translateY(-40px);opacity:0}
+.snd.on svg.on{transform:none;opacity:1}
+.snd.on{background:var(--lime);color:#191720}
+.snd.on svg.on path:last-child{animation:ondas 1.2s ease-in-out infinite}
+@keyframes ondas{50%{opacity:.35}}
+.bar .snd{margin-right:0}
+@media(max-width:760px){.bar .snd{margin-left:auto}.bar #modeBtn{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.snd.on svg.on path:last-child{animation:none}}

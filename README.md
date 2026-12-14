@@ -21,6 +21,7 @@ capa-pop/
 ├── css/styles.css      # Estilos, paleta clara y oscura
 ├── js/theme.js         # Aplica el tema antes de pintar la página
 ├── js/productos.js     # Datos del catálogo (editá acá productos y precios)
+├── js/musica.js        # Música del sitio (Web Audio, se activa con el botón de sonido)
 ├── js/app.js           # Carrito, catálogo, formularios, modo oscuro y escena 3D
 └── assets/
     ├── favicon.svg
@@ -72,3 +73,7 @@ Las fotos de la línea anime y chibi, de los héroes y villanos y de las mini fi
 - Conectar el pago (por ejemplo Mercado Pago) y el cálculo de envío.
 - Enviar los formularios a un servicio (Formspree, Netlify Forms o un backend propio).
 - Reemplazar las fotos y precios de ejemplo por los definitivos.
+
+## Música
+
+El botón con el parlante del encabezado activa "Capa por capa", un loop original de city pop con sonido de 16 bits (100 BPM, 8 compases). Está compuesto y sintetizado en vivo con Web Audio en `js/musica.js`, así que no hay archivos de audio. Viene apagado y solo suena cuando el visitante lo activa. Para cambiar la melodía, los acordes o el tempo, editá las constantes `MEL`, `CH` y `BPM` al principio de ese archivo.
