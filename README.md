@@ -76,4 +76,4 @@ Las fotos de la línea anime y chibi, de los héroes y villanos y de las mini fi
 
 ## Música
 
-El botón con el parlante del encabezado activa "Capa por capa", un loop original de city pop bailable con sonido de 16 bits (124 BPM, 8 compases). Está compuesto y sintetizado en vivo con Web Audio en `js/musica.js`, así que no hay archivos de audio. Viene apagado y solo suena cuando el visitante lo activa. Para cambiar la melodía, los acordes o el tempo, editá las constantes `MEL`, `CH` y `BPM` al principio de ese archivo.
+El botón con el parlante del encabezado activa "Capa por capa", un tema original estilo opening de anime con sonido de 16 bits (172 BPM, estrofa y estribillo de 8 compases cada uno). Está compuesto y sintetizado en vivo con Web Audio en `js/musica.js`, así que no hay archivos de audio. Viene apagado y solo suena cuando el visitante lo activa. Para cambiar la melodía, los acordes o el tempo, editá las constantes `MEL`, `CH` y `BPM` al principio de ese archivo.
