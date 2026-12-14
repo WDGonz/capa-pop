@@ -1,8 +1,8 @@
 /* Capa Pop · lógica del sitio: carrito, catálogo, formularios, modo oscuro y escena 3D (Three.js) */
 {
 const P=window.PRODUCTOS;
-const CAT={ll:'LLAVEROS',ob:'OBJETOS ÚTILES',mf:'MINI FIGURAS'};
-const FIL=[['all','Todo'],['ll','Llaveros'],['ob','Objetos útiles'],['mf','Mini figuras']];
+const CAT={ll:'LLAVEROS',ob:'OBJETOS ÚTILES',mf:'MINI FIGURAS',an:'ANIME Y CHIBI'};
+const FIL=[['all','Todo'],['ll','Llaveros'],['ob','Objetos útiles'],['mf','Mini figuras'],['an','Anime']];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=v=>'$ '+v.toLocaleString('es-AR');
@@ -152,7 +152,7 @@ function confetti(){
 }
 
 /* marquee */
-const mq=['LLAVEROS','✦','OBJETOS ÚTILES','✦','MINI FIGURAS','✦','PERSONALIZADOS','✦','CAPA POR CAPA','✦'];
+const mq=['ANIME Y CHIBI','✦','LLAVEROS','✦','OBJETOS ÚTILES','✦','MINI FIGURAS','✦','PERSONALIZADOS','✦','CAPA POR CAPA','✦'];
 $$('.marq div').forEach(d=>d.innerHTML=mq.map(t=>`<span>${t}</span>`).join(''));
 
 /* header shadow */

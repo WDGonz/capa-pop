@@ -1,4 +1,4 @@
-/* Catálogo: editá acá nombres, categorías (ll=llaveros, ob=objetos útiles, mf=mini figuras), precios e imágenes (assets/img/<id>.jpg) */
+/* Catálogo: editá acá nombres, categorías (ll=llaveros, ob=objetos útiles, mf=mini figuras, an=anime y chibi), precios e imágenes (assets/img/<id>.jpg) */
 window.PRODUCTOS=[
  {id:'corazon',n:'Corazón pixel',c:'ll',p:2500},
  {id:'pulpo',n:'Soporte Pulpo',c:'ob',p:8500},
@@ -11,4 +11,16 @@ window.PRODUCTOS=[
  {id:'fantasma',n:'Fantasma Mini',c:'mf',p:5800},
  {id:'rayo',n:'Rayo pixel',c:'ll',p:2600},
  {id:'bot',n:'Portalápices Bot',c:'ob',p:7900},
- {id:'rana',n:'Rana Gamer',c:'mf',p:6200}];
+ {id:'rana',n:'Rana Gamer',c:'mf',p:6200},
+ {id:'kitsune',n:'Kitsune Mini',c:'an',p:6900},
+ {id:'ronin',n:'Ronin Chibi',c:'an',p:7200},
+ {id:'luna',n:'Luna Mágica',c:'an',p:7500},
+ {id:'mecha',n:'Mecha Pocket',c:'an',p:8900},
+ {id:'nekoramen',n:'Neko Ramen',c:'an',p:6800},
+ {id:'onigiri',n:'Onigiri Kawaii',c:'an',p:2600},
+ {id:'pandaninja',n:'Panda Ninja',c:'an',p:6500},
+ {id:'dragonchibi',n:'Dragón Chibi',c:'an',p:7800},
+ {id:'shiba',n:'Shiba Samurai',c:'an',p:2900},
+ {id:'mochi',n:'Mochi Spirit',c:'an',p:5400},
+ {id:'idol',n:'Idol Star',c:'an',p:7200},
+ {id:'daruma',n:'Daruma Pop',c:'an',p:4800}];
