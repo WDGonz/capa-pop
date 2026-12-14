@@ -41,4 +41,12 @@ window.PRODUCTOS=[
 {id:'obnube',n:'Organizador Nube',c:'ob',p:6900},
 {id:'oblampara',n:'Lámpara Luna',c:'ob',p:9500},
 {id:'obposavasos',n:'Posavasos Pixel x4',c:'ob',p:4800},
-{id:'obcohete',n:'Portalápices Cohete',c:'ob',p:5900}];
+{id:'obcohete',n:'Portalápices Cohete',c:'ob',p:5900},
+{id:'capchispa',n:'Capitán Chispa',c:'he',p:8400},
+{id:'sombra',n:'Sombra Nocturna',c:'he',p:8400},
+{id:'cometa',n:'Chica Cometa',c:'he',p:7900},
+{id:'titanroca',n:'Titán Roca',c:'he',p:8900},
+{id:'voltio',n:'Doctora Voltio',c:'he',p:7900},
+{id:'guardiana',n:'Guardiana Escudo',c:'he',p:8200},
+{id:'turbo',n:'Turbo',c:'he',p:7600},
+{id:'barongelido',n:'Barón Gélido',c:'he',p:8600}];

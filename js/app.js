@@ -1,8 +1,8 @@
 /* Capa Pop · lógica del sitio: carrito, catálogo, formularios, modo oscuro y escena 3D (Three.js) */
 {
 const P=window.PRODUCTOS;
-const CAT={ll:'LLAVEROS',ob:'OBJETOS ÚTILES',mf:'MINI FIGURAS',an:'ANIME Y CHIBI'};
-const FIL=[['all','Todo'],['ll','Llaveros'],['ob','Objetos útiles'],['mf','Mini figuras'],['an','Anime']];
+const CAT={ll:'LLAVEROS',ob:'OBJETOS ÚTILES',mf:'MINI FIGURAS',an:'ANIME Y CHIBI',he:'HÉROES'};
+const FIL=[['all','Todo'],['ll','Llaveros'],['ob','Objetos útiles'],['mf','Mini figuras'],['an','Anime'],['he','Héroes']];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=v=>'$ '+v.toLocaleString('es-AR');
