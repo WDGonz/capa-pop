@@ -1,9 +1,9 @@
-/* Capa Pop · "Capa por capa", loop original de city pop con sonido de 16 bits.
+/* Capa Pop · "Capa por capa", loop original de city pop bailable con sonido de 16 bits.
    Todo se sintetiza en vivo con Web Audio: no hay archivos de audio.
    Suena solo cuando el visitante toca el botón de sonido. */
 (function(){
 'use strict';
-const BPM=100, STEP=60/BPM/4, BAR=STEP*16, BARS=8;
+const BPM=124, STEP=60/BPM/4, BAR=STEP*16, BARS=8;
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 
 // Armonía (un acorde por media barra): notas MIDI, la primera es el bajo
@@ -19,19 +19,19 @@ const CH=[
 ];
 // Melodía: [paso de 16avos dentro de la barra, nota, duración en pasos]
 const MEL=[
- [[0,72,2],[2,76,2],[4,79,4],[10,77,2],[12,76,2],[14,74,2]],
- [[0,76,6],[6,74,1],[7,73,1],[8,73,2],[10,76,2],[12,79,3],[15,77,1]],
- [[0,76,4],[4,74,2],[6,72,2],[8,69,4],[12,72,2],[14,74,2]],
- [[0,74,3],[3,77,3],[6,74,2],[8,72,2],[10,70,2],[12,72,4]],
- [[0,81,3],[3,79,3],[6,77,2],[8,74,4],[12,77,2],[14,79,2]],
- [[0,79,4],[4,76,2],[6,72,2],[8,78,3],[11,76,1],[12,74,4]],
- [[0,74,2],[2,77,2],[4,81,2],[6,79,2],[8,77,2],[10,74,2],[12,70,2],[14,74,2]],
- [[0,72,8],[10,76,2],[12,79,2],[14,82,2]]
+ [[0,72,1],[1,76,1],[2,79,2],[4,81,1],[6,79,1],[7,77,1],[8,76,2],[10,79,1],[11,76,1],[12,74,2],[14,72,1],[15,74,1]],
+ [[0,76,2],[3,74,1],[4,76,1],[6,79,2],[8,81,1],[9,79,1],[10,76,1],[11,73,1],[12,76,2],[14,79,2]],
+ [[0,77,1],[1,76,1],[2,74,2],[4,72,1],[5,74,1],[6,76,2],[8,81,2],[10,79,1],[11,77,1],[12,76,1],[13,74,1],[14,72,2]],
+ [[0,74,2],[2,77,1],[3,74,1],[4,70,2],[6,74,1],[7,77,1],[8,79,2],[10,76,1],[11,79,1],[12,82,2],[14,84,2]],
+ [[0,81,2],[2,77,1],[3,81,1],[4,84,2],[6,81,1],[7,79,1],[8,77,2],[10,74,1],[11,77,1],[12,81,2],[14,79,1],[15,77,1]],
+ [[0,76,2],[2,79,1],[3,76,1],[4,72,2],[6,76,1],[7,79,1],[8,78,2],[10,81,1],[11,78,1],[12,74,2],[14,78,1],[15,81,1]],
+ [[0,82,1],[1,81,1],[2,77,2],[4,74,1],[5,77,1],[6,81,2],[8,79,1],[9,77,1],[10,74,1],[11,70,1],[12,74,1],[13,77,1],[14,79,2]],
+ [[0,77,2],[2,79,2],[4,77,1],[5,76,1],[6,72,2],[8,76,1],[9,79,1],[10,82,1],[11,84,1],[12,84,4]]
 ];
 // Bajo "slap": [paso, octava (0 o 12), duración]
-const BASS=[[0,0,2],[3,12,1],[4,0,1],[6,0,2],[8,0,2],[10,12,1],[11,0,1],[13,12,1],[14,0,2]];
-const KICK=[0,7,8,10], SNARE=[4,12], HAT=[0,2,4,6,8,10,12,14], OPEN=[14];
-const STAB=[[0,3],[6,2],[10,2],[14,1]];
+const BASS=[[0,0,1],[2,12,1],[3,0,1],[4,0,1],[6,12,1],[7,0,1],[8,0,1],[10,12,1],[11,0,1],[12,0,1],[14,12,1],[15,12,1]];
+const KICK=[0,4,8,12], SNARE=[4,12], HAT=[...Array(16).keys()], OPEN=[2,6,10,14];
+const STAB=[[0,1],[3,1],[6,1],[8,1],[11,1],[14,1]];
 
 function pulse(ctx,duty){const n=32,re=new Float32Array(n),im=new Float32Array(n);
  for(let i=1;i<n;i++){re[i]=2/(i*Math.PI)*Math.sin(i*Math.PI*duty)}return ctx.createPeriodicWave(re,im)}
@@ -49,8 +49,8 @@ function build(ctx,out){
 
  function env(g,t,a,peak,dec,sus,end){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.setTargetAtTime(sus,t+a,dec);g.gain.setTargetAtTime(0,end,.04)}
  function lead(t,m,len){const o=ctx.createOscillator(),g=ctx.createGain(),v=ctx.createOscillator(),vg=ctx.createGain();
-  o.setPeriodicWave(W.lead);o.frequency.value=mtof(m);v.frequency.value=5.6;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(mtof(m)*.012,t+Math.min(len,.35));
-  v.connect(vg);vg.connect(o.frequency);env(g,t,.01,.19,.18,.12,t+len);o.connect(g);g.connect(bus);g.connect(send);
+  o.setPeriodicWave(W.lead);o.frequency.value=mtof(m);v.frequency.value=6.2;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(mtof(m)*.008,t+Math.min(len,.3));
+  v.connect(vg);vg.connect(o.frequency);env(g,t,.005,.2,.1,.13,t+len*.82);o.connect(g);g.connect(bus);g.connect(send);
   o.start(t);v.start(t);o.stop(t+len+.3);v.stop(t+len+.3)}
  function ep(t,m,len,vel){ // piano eléctrico FM
   const c=ctx.createOscillator(),md=ctx.createOscillator(),mg=ctx.createGain(),g=ctx.createGain(),f=mtof(m);
@@ -58,8 +58,8 @@ function build(ctx,out){
   md.connect(mg);mg.connect(c.frequency);env(g,t,.005,.05*vel,.35,.02*vel,t+len);c.connect(g);g.connect(bus);g.connect(send);
   c.start(t);md.start(t);c.stop(t+len+.3);md.stop(t+len+.3)}
  function bass(t,m,len){const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-  o.type='square';o.frequency.value=mtof(m);f.type='lowpass';f.Q.value=7;f.frequency.setValueAtTime(2200,t);f.frequency.setTargetAtTime(380,t,.05);
-  env(g,t,.004,.26,.12,.14,t+len);o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+len+.2)}
+  o.type='square';o.frequency.value=mtof(m);f.type='lowpass';f.Q.value=7;f.frequency.setValueAtTime(3200,t);f.frequency.setTargetAtTime(520,t,.035);
+  env(g,t,.003,.27,.08,.12,t+len*.8);o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+len+.2)}
  function arp(t,m){const o=ctx.createOscillator(),g=ctx.createGain();o.setPeriodicWave(W.arp);o.frequency.value=mtof(m);
   env(g,t,.003,.035,.05,0,t+STEP*.9);o.connect(g);g.connect(bus);g.connect(send);o.start(t);o.stop(t+STEP+.2)}
  function kick(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
@@ -73,15 +73,17 @@ function build(ctx,out){
  // programa una barra completa
  return function bar(i,t0,intro){
   const b=i%BARS,chA=CH[b*2][1],chB=CH[b*2+1][1];
-  const at=s=>t0+s*STEP+(s%2?STEP*.12:0); // swing leve
+  const at=s=>t0+s*STEP+(s%2?STEP*.04:0); // swing muy leve
   const chord=s=>s<8?chA:chB;
-  STAB.forEach(([s,l])=>chord(s).slice(1).forEach(m=>ep(at(s),m,l*STEP,s?.8:1)));
+  STAB.forEach(([s,l])=>chord(s).slice(1).forEach(m=>ep(at(s),m,l*STEP*1.6,s%4?.75:1)));
   BASS.forEach(([s,o,l])=>bass(at(s),chord(s)[0]+o,l*STEP));
   if(intro)return;
   KICK.forEach(s=>kick(at(s)));SNARE.forEach(s=>snare(at(s)));
-  HAT.forEach(s=>hiss(at(s),OPEN.includes(s)?.2:.04,OPEN.includes(s)?.06:.045,7000));
+  HAT.forEach(s=>hiss(at(s),OPEN.includes(s)?.12:.03,OPEN.includes(s)?.06:(s%4?.025:.04),7500));
+  SNARE.forEach(s=>hiss(at(s),.1,.12,1200,true)); // palmas
+  if(b===BARS-1)[13,14,15].forEach((s,k)=>snare(at(s)));
   MEL[b].forEach(([s,m,l])=>lead(at(s),m,l*STEP));
-  for(let s=0;s<16;s++){const c=chord(s);if(s%2===1)arp(at(s),c[1+((s>>1)%4)]+24)}
+  for(let s=0;s<16;s++){const c=chord(s);arp(at(s),c[1+(s%4)]+24)}
  };
 }
 
