@@ -23,4 +23,10 @@ window.PRODUCTOS=[
  {id:'shiba',n:'Shiba Samurai',c:'an',p:2900},
  {id:'mochi',n:'Mochi Spirit',c:'an',p:5400},
  {id:'idol',n:'Idol Star',c:'an',p:7200},
- {id:'daruma',n:'Daruma Pop',c:'an',p:4800}];
+ {id:'daruma',n:'Daruma Pop',c:'an',p:4800},
+ {id:'axolote',n:'Axolote Pop',c:'mf',p:6400},
+ {id:'pinguino',n:'Pingüino Mini',c:'mf',p:5900},
+ {id:'carpincho',n:'Carpincho Zen',c:'mf',p:6900},
+ {id:'alien',n:'Alien Bubu',c:'mf',p:6200},
+ {id:'hongo',n:'Hongo Feliz',c:'mf',p:5600},
+ {id:'unicornio',n:'Unicornio Pop',c:'mf',p:6700}];

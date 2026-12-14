@@ -6,7 +6,7 @@ Está construido a partir de los bocetos de Figma *"Capa Pop — Tienda 3D"* y f
 ## Qué incluye
 
 - **Inicio:** portada con figuras de vóxeles en 3D (Three.js) que se "imprimen capa por capa" y siguen el mouse. Con doble clic se vuelven a imprimir.
-- **Catálogo:** 24 productos en 4 páginas, incluida una línea de figuras anime y chibi originales, con filtros por categoría, orden por precio o nombre y paginación de 6 en 6.
+- **Catálogo:** 30 productos en 5 páginas, incluida una línea de figuras anime y chibi originales, con filtros por categoría, orden por precio o nombre y paginación de 6 en 6.
 - **Carrito:** agregar con animación, cambiar cantidades, eliminar y ver totales. Se guarda en el navegador (`localStorage`).
 - **Datos de entrega:** formulario con validación y resumen del pedido.
 - **Personalizados y Contacto:** formularios con validación y mensaje de confirmación.
@@ -65,7 +65,7 @@ git push -u origin main
 
 ## Fotos de la línea anime
 
-Las fotos de la línea anime y chibi son renders 3D de personajes originales (no de series con derechos de autor). Sirven como imagen de muestra hasta tener fotos de las piezas impresas.
+Las fotos de la línea anime y chibi y de las mini figuras nuevas (axolote, pingüino, carpincho, alien, hongo y unicornio) son renders 3D de personajes originales (no de series con derechos de autor). Sirven como imagen de muestra hasta tener fotos de las piezas impresas.
 
 ## Próximos pasos para una tienda real
 
