@@ -29,4 +29,16 @@ window.PRODUCTOS=[
  {id:'carpincho',n:'Carpincho Zen',c:'mf',p:6900},
  {id:'alien',n:'Alien Bubu',c:'mf',p:6200},
  {id:'hongo',n:'Hongo Feliz',c:'mf',p:5600},
- {id:'unicornio',n:'Unicornio Pop',c:'mf',p:6700}];
+ {id:'unicornio',n:'Unicornio Pop',c:'mf',p:6700},
+{id:'llmate',n:'Llavero Mate Pixel',c:'ll',p:2600},
+{id:'llgamepad',n:'Llavero Joystick',c:'ll',p:2800},
+{id:'llgatito',n:'Llavero Gatito Pixel',c:'ll',p:2600},
+{id:'llhongo',n:'Llavero Hongo Pixel',c:'ll',p:2500},
+{id:'llcohete',n:'Llavero Cohete',c:'ll',p:2400},
+{id:'llsandia',n:'Llavero Sandía',c:'ll',p:2400},
+{id:'obdino',n:'Soporte Celular Dino',c:'ob',p:7900},
+{id:'obmaceta',n:'Maceta Carita',c:'ob',p:6500},
+{id:'obnube',n:'Organizador Nube',c:'ob',p:6900},
+{id:'oblampara',n:'Lámpara Luna',c:'ob',p:9500},
+{id:'obposavasos',n:'Posavasos Pixel x4',c:'ob',p:4800},
+{id:'obcohete',n:'Portalápices Cohete',c:'ob',p:5900}];
